@@ -1,0 +1,22 @@
+---
+import { render } from 'astro:content';
+import PostLayout from '@/layouts/PostLayout.astro';
+import { getPublishedPosts, postParams, type Post } from '@/lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post, i) => ({
+    params: postParams(post),
+    // newest-first: i + 1 is older, i - 1 is newer
+    props: { post, prevPost: posts[i + 1], nextPost: posts[i - 1] },
+  }));
+}
+
+interface Props { post: Post; prevPost?: Post; nextPost?: Post }
+const { post, prevPost, nextPost } = Astro.props;
+const { Content } = await render(post);
+---
+
+<PostLayout post={post} prevPost={prevPost} nextPost={nextPost}>
+  <Content />
+</PostLayout>

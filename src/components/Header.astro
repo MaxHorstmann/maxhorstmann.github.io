@@ -1,0 +1,51 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { NAV, SITE } from '@/site.config';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/archive/' ? path === '/archive/' || path.startsWith('/blog/') || path.startsWith('/tags/') : path.startsWith(href);
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="brand">
+      <img src="/images/avatar.jpg" alt="" width="36" height="36" />
+      <span>{SITE.title}</span>
+    </a>
+    <nav aria-label="Main">
+      {
+        NAV.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            {...(item.external ? { target: '_blank', rel: 'noopener' } : {})}
+          >
+            {item.label}
+            {item.external && <span aria-hidden="true">↗</span>}
+          </a>
+        ))
+      }
+    </nav>
+    <ThemeToggle />
+  </div>
+</header>
+
+<style>
+  .site-header { border-bottom: 1px solid var(--border); }
+  .site-header::before {
+    /* A thin C64 rainbow stripe. */
+    content: ''; display: block; height: 4px;
+    background: linear-gradient(90deg, #b8462b 0 20%, #c58e3d 20% 40%, #d8d86b 40% 60%, #64a246 60% 80%, var(--c64-light) 80%);
+  }
+  .bar { display: flex; align-items: center; gap: 1rem; padding-top: 0.9rem; padding-bottom: 0.9rem; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; color: var(--text); text-decoration: none; margin-right: auto; }
+  .brand img { border-radius: 50%; }
+  nav { display: flex; gap: 0.25rem 1rem; flex-wrap: wrap; font-size: 0.95rem; }
+  nav a { color: var(--muted); text-decoration: none; padding: 0.2rem 0; border-bottom: 2px solid transparent; }
+  nav a:hover { color: var(--text); }
+  nav a[aria-current='page'] { color: var(--text); border-bottom-color: var(--accent); }
+  @media (max-width: 560px) {
+    nav { order: 3; width: 100%; }
+  }
+</style>

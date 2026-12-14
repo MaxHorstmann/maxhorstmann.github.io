@@ -1,0 +1,45 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { formatDate, postUrl, type Post } from '@/lib/posts';
+
+interface Props { post: Post; prevPost?: Post; nextPost?: Post }
+const { post, prevPost, nextPost } = Astro.props;
+const { title, date, summary, tags } = post.data;
+---
+
+<BaseLayout title={title} description={summary} type="article">
+  <article>
+    <header class="post-header">
+      <p class="eyebrow"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time></p>
+      <h1>{title}</h1>
+      {
+        tags.length > 0 && (
+          <ul class="tags">
+            {tags.map((t) => (
+              <li><a class="tag" href={`/tags/${t}/`}>{t}</a></li>
+            ))}
+          </ul>
+        )
+      }
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+
+  <nav class="pager" aria-label="More posts">
+    {prevPost ? <a href={postUrl(prevPost)} class="prev"><span class="eyebrow">← Older</span>{prevPost.data.title}</a> : <span />}
+    {nextPost && <a href={postUrl(nextPost)} class="next"><span class="eyebrow">Newer →</span>{nextPost.data.title}</a>}
+  </nav>
+</BaseLayout>
+
+<style>
+  .post-header { margin-bottom: 2rem; }
+  .post-header .eyebrow { margin: 0 0 0.4rem; }
+  .post-header h1 { margin-bottom: 0.9rem; }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  .pager a { display: flex; flex-direction: column; gap: 0.2rem; text-decoration: none; color: var(--text); font-weight: 500; }
+  .pager a:hover { color: var(--accent); }
+  .next { text-align: right; grid-column: 2; }
+  @media (max-width: 560px) { .pager { grid-template-columns: 1fr; } .next { text-align: left; grid-column: 1; } }
+</style>

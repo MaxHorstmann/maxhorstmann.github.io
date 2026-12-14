@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PostRow from '@/components/PostRow.astro';
+import { getAllTags, getPublishedPosts, type Post } from '@/lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return getAllTags(posts).map(([tag]) => ({
+    params: { tag },
+    props: { posts: posts.filter((p) => p.data.tags.includes(tag)) },
+  }));
+}
+
+interface Props { posts: Post[] }
+const { tag } = Astro.params;
+const { posts } = Astro.props;
+---
+
+<BaseLayout title={`#${tag}`} description={`Posts tagged ${tag}.`}>
+  <p class="eyebrow"><a href="/tags/">All tags</a></p>
+  <h1>#{tag}</h1>
+  <p class="muted">{posts.length} {posts.length === 1 ? 'post' : 'posts'}</p>
+  {posts.map((post) => <PostRow post={post} />)}
+</BaseLayout>

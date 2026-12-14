@@ -1,0 +1,14 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found">
+  <p class="eyebrow">404</p>
+  <h1>?FILE NOT FOUND ERROR</h1>
+  <p class="muted">There's nothing at this address. Try the <a href="/">home page</a> or the <a href="/archive/">list of all posts</a>.</p>
+  <pre class="c64">READY.<br />█</pre>
+</BaseLayout>
+
+<style>
+  .c64 { margin-top: 2rem; padding: 1.5rem; background: var(--c64-blue); color: var(--c64-light); font-family: var(--font-mono); border-radius: var(--radius); border: 12px solid var(--c64-light); }
+</style>
