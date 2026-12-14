@@ -1,0 +1,39 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SocialLinks from '@/components/SocialLinks.astro';
+import { getPublishedPosts } from '@/lib/posts';
+
+const posts = await getPublishedPosts();
+const first = posts.at(-1)!.data.date.getUTCFullYear();
+const last = posts[0].data.date.getUTCFullYear();
+---
+
+<BaseLayout>
+  <div class="hello">
+    <h1><span aria-hidden="true">👋</span> Hi, I'm Max!</h1>
+  </div>
+  <div class="prose">
+    <p>
+      I'm a software developer. I love building things: products people enjoy using, the tools developers rely on,
+      and the infrastructure underneath it all. I also love building teams: teaching,
+      mentoring, and helping the people around me grow.
+    </p>
+    <p>
+      Some of the products I've worked on: <a href="https://azure.microsoft.com/en-us/products/dev-box">Microsoft Dev Box</a>, <a href="https://azure.microsoft.com/en-us/products/deployment-environments">Azure Deployment Environments</a>, <a href="https://azure.microsoft.com/en-us/products/kubernetes-service">Azure Kubernetes Service (AKS)</a>, <a href="https://github.com/features/actions">GitHub Actions</a>, and <a href="https://stackoverflow.com">Stack Overflow</a>.
+    </p>
+    <p>
+      I haven't blogged in a while, but my old posts are still up here: {posts.length} of them, written between {first} and {last}. <a href="/archive/">Browse the blog →</a>
+    </p>
+    <p>
+      I also once started a YouTube channel, <a href="https://www.youtube.com/channel/UC75HhVM8vW-tekXtan94usg">One Minute Max</a>: short videos showing how
+      quickly you can build and ship something. One day I hope to bring it back to life.
+    </p>
+  </div>
+  <div class="links"><SocialLinks pills /></div>
+</BaseLayout>
+
+<style>
+  .hello { margin: 1rem 0 2rem; }
+  .hello h1 { margin: 0; }
+  .links { margin-top: 2rem; }
+</style>

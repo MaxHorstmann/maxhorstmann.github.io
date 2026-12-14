@@ -1,0 +1,16 @@
+---
+import SocialLinks from './SocialLinks.astro';
+import { SITE } from '@/site.config';
+---
+
+<footer class="site-footer">
+  <div class="container row">
+    <span class="muted">© {new Date().getFullYear()} {SITE.author}</span>
+    <SocialLinks />
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--border); padding: 1.5rem 0 2rem; font-size: 0.9rem; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+</style>

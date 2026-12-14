@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PostRow from '@/components/PostRow.astro';
+import { getAllTags, getPublishedPosts } from '@/lib/posts';
+
+const posts = await getPublishedPosts();
+const years = Map.groupBy(posts, (p) => p.data.date.getUTCFullYear());
+const tags = getAllTags(posts);
+---
+
+<BaseLayout title="Blog" description="Every post on maxhorstmann.net, newest first.">
+  <h1>Blog</h1>
+  <p class="muted">{posts.length} posts since 2013. Browse by <a href="/tags/">tag</a>.</p>
+  <ul class="tags top-tags">
+    {tags.slice(0, 12).map(([t]) => <li><a class="tag" href={`/tags/${t}/`}>{t}</a></li>)}
+  </ul>
+  {
+    [...years].map(([year, list]) => (
+      <section>
+        <h2 class="year">{year}</h2>
+        {list.map((post) => <PostRow post={post} />)}
+      </section>
+    ))
+  }
+</BaseLayout>
+
+<style>
+  .top-tags { margin: 1rem 0 1.5rem; }
+  .year { font-size: 1rem; color: var(--accent); margin: 2.25rem 0 0; font-variant-numeric: tabular-nums; }
+</style>

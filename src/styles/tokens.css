@@ -1,0 +1,30 @@
+/* Palette nods to the Commodore 64: its blue/light-blue pair as accents. */
+:root {
+  --font-sans: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', Georgia, serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --measure: 42rem;
+  --gutter: 1.25rem;
+  --radius: 0.5rem;
+
+  --bg: #fbfaf6;
+  --surface: #f2f0ea;
+  --text: #1c1a24;
+  --muted: #615d70;
+  --border: #e0ddd3;
+  --accent: #4334a0;
+  --accent-soft: #e7e4f7;
+  --c64-blue: #352879;
+  --c64-light: #6c5eb5;
+}
+
+[data-theme='dark'] {
+  --bg: #14122a;
+  --surface: #1d1a39;
+  --text: #e9e7f5;
+  --muted: #a7a2c4;
+  --border: #2e2a55;
+  --accent: #a99ef5;
+  --accent-soft: #2a2557;
+}

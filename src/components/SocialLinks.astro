@@ -1,0 +1,43 @@
+---
+import { SOCIAL } from '@/site.config';
+
+interface Props {
+  /** Labeled pill buttons (landing page) instead of bare icons (footer). */
+  pills?: boolean;
+}
+const { pills = false } = Astro.props;
+
+const links = [
+  { label: 'GitHub', href: SOCIAL.github, d: 'M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z' },
+  { label: 'LinkedIn', href: SOCIAL.linkedin, d: 'M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z' },
+  { label: 'Twitter', href: SOCIAL.twitter, d: 'M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z' },
+  { label: 'Stack Overflow', href: SOCIAL.stackoverflow, d: 'M17.36 20.2v-5.38h1.79V22H3v-7.18h1.8v5.38h12.56ZM6.77 14.32l8.79 1.84.37-1.76-8.79-1.85-.37 1.77Zm1.16-4.2 8.14 3.8.75-1.62-8.14-3.81-.75 1.63Zm2.26-3.99 6.9 5.74 1.14-1.37-6.9-5.74-1.14 1.37ZM14.64 2l-1.44 1.08 5.36 7.2L20 9.2 14.64 2ZM6.59 18.4h8.98v-1.8H6.59v1.8Z' },
+];
+---
+
+<ul class:list={['social', { pills }]}>
+  {
+    links.map((l) => (
+      <li>
+        <a href={l.href} aria-label={pills ? undefined : l.label} title={pills ? undefined : l.label}>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d={l.d} /></svg>
+          {pills && <span>{l.label}</span>}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .social { display: flex; gap: 0.9rem; list-style: none; margin: 0; padding: 0; }
+  .social a { color: var(--muted); display: inline-flex; }
+  .social a:hover { color: var(--accent); }
+  .pills { gap: 0.6rem; flex-wrap: wrap; }
+  .pills a {
+    gap: 0.5rem; align-items: center; padding: 0.5rem 1rem; border: 1px solid var(--border);
+    border-radius: 999px; color: var(--text); text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .pills a:hover { border-color: var(--accent); color: var(--accent); }
+  .pills svg { width: 18px; height: 18px; }
+</style>
