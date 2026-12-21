@@ -12,7 +12,7 @@ tags:
 draft: true
 ---
 
-Every year somebody declares it the year of something. I'll do it too: **2027 will be the year of the agentic software factory.**
+Something we're hearing a lot: **2027 will be the year of the agentic software factory.**
 
 Agents already open pull requests, respond to review comments, and fix their own failing builds. The bottleneck is no longer whether a model can write the code. It's everything around the code: reviewing it, testing it, deploying it, and operating it. A factory is what you build around the agents to handle that.
 
