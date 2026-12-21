@@ -73,3 +73,13 @@ I think the factories that last will be the ones whose safety doesn't depend on 
 - What would you put in the hostile test?
 
 Tell me what you expect 2027 to look like.
+
+## Reading list
+
+A growing batch of books covers this space. Most are about process, harnesses, and verification, and less about the sandbox and production-operations layer.
+
+- [*Agentic Engineering*](https://www.oreilly.com/library/view/-/0642572392291/), Addy Osmani (O'Reilly). For engineers already using a coding agent: orchestration tax, comprehension debt, and how many agents one person can supervise. Chapters are being released ahead of the final edition.
+- [*Agentic Software Development Lifecycle*](https://www.manning.com/books/agentic-software-development-lifecycle) (Manning, early access). A human-centered, spec-driven take on the lifecycle, from triage to release and feedback.
+- [*Building the Agentic Software Factory*](https://www.oreilly.com/library/view/building-the-agentic/9781807604455/) (Packt). Context engineering, AI-TDD, and harness design, scaling from individual developers to teams.
+- [*The AI Software Factory*](https://leanpub.com/theaisoftwarefactory) (Leanpub). Architecture, tools, and safeguards for autonomous build, test, deploy, and maintain.
+- [*The Software Factory*](https://leanpub.com/software-factory) (Leanpub). Work orders in, automated gates and a second reviewing agent in the middle, and a human deciding at the merge.
