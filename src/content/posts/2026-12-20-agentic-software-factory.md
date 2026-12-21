@@ -2,47 +2,69 @@
 title: '2027 will be the year of the agentic software factory'
 date: '2026-12-20'
 summary: >-
-  Coding agents have gotten good at writing code. Next year the interesting
-  work is building the factory around them.
+  Everyone is building software factories. The ones that last will be safe by
+  construction: guarantees enforced by the infrastructure, not by the prompt.
 tags:
   - ai
   - agents
+  - kubernetes
+  - opentelemetry
 draft: true
 ---
 
-Every year somebody declares it the year of something. I'm going to do it too: **2027 will be the year of the agentic software factory.**
+Every year somebody declares it the year of something. I'll do it too: **2027 will be the year of the agentic software factory.**
 
-## From copilot to coworker
+Agents already open pull requests, respond to review comments, and fix their own failing builds. The bottleneck is no longer whether a model can write the code. It's everything around the code: reviewing it, testing it, deploying it, and operating it. A factory is what you build around the agents to handle that.
 
-For the last few years, AI in software development meant a smart autocomplete, then a chat window, then an agent you supervised closely in your terminal. You gave it a task, watched it work, and steered when it drifted.
+## Factory, or delivery system?
 
-That's already changing. Agents now run for hours, open pull requests, respond to review comments, and fix their own failing builds. The bottleneck is no longer *can the model write the code?* It's everything around the code.
+I'm not sure "factory" is the right word. Software factories have been tried before, from the Japanese ones of the 60s to the model-driven ones of the 2000s, and they mostly stalled. Software is design work, not manufacturing, and compiling was already free.
 
-## What I mean by "factory"
+"Agentic software delivery system" is arguably more accurate, because it puts the weight on the downstream half: review, verification, rollout, operations. Agents can open more PRs in a day than a team can review in a week.
 
-A factory isn't one very good worker. It's a system: inputs, stations, quality gates, and throughput you can measure and improve. Applied to software, that looks like:
+But "factory" has a point this time. Production is no longer free. Tokens and compute are a real marginal cost, which makes throughput, cost metering, and quality control meaningful in a way they never were. "Factory" is also the term that's sticking, so I'll use it.
 
-- **Intake**: issues, bug reports, and feature requests turn into well-scoped tasks that an agent can pick up.
-- **Parallel workers**: many agents, each in its own isolated environment, working on separate tasks at once.
-- **Quality gates**: tests, linters, type checks, security scans, and review agents catch problems before a human has to.
-- **Feedback loops**: failures flow back to the agent, and recurring failures flow back into the process (better prompts, better tests, better docs).
-- **Humans at the right spots**: deciding what to build, reviewing what matters, and owning what ships.
+## It's a crowded field
 
-## What changes for developers
+The category is already busy. There are Kubernetes-native open-source projects that turn an issue into a PR with each agent in an isolated Pod. There are vendor platforms that route work through triage, spec, implementation and review agents. There are SRE agents that investigate alerts and propose fixes. And a growing number of companies have built their own in-house.
 
-The craft doesn't disappear. It moves up a level.
+"An integrated factory, from idea to production and back into improvement" is the category pitch, not a position. A few things seem less well covered, and they're what I'd bet on.
 
-- **Specs become code.** A clear description of the desired behavior is the highest-leverage artifact you can write.
-- **Tests become the contract.** If an agent can't tell whether it succeeded, neither can you.
-- **CI/CD is the assembly line.** Fast, reliable pipelines matter more than ever, because agents run them constantly.
-- **Review becomes the scarce resource.** The teams that win will be the ones who figure out what deserves human attention and what doesn't.
+## Safe by construction
 
-## What could go wrong
+Most writing about factories is about process: how to spec the work, how to prompt the reviewer, where the human sits. All of it rests on a shaky assumption, that the agents will follow the process. A factory whose safety depends on agents behaving has a prompt-injection vulnerability in every issue template.
 
-A factory can also produce defects at scale. Without good gates, you just get more bugs, faster. Cost, security, and accountability all need real answers: who is responsible when an agent ships something broken at 3am?
+The answer is to push the guarantees down into the infrastructure:
 
-## Where I'm placing my bets
+- **Isolation per role.** Each unit of work fans out into sandboxes on Kubernetes: an implementer, an independent verifier, and a reviewer who writes the summary for the human. The [agent-sandbox](https://github.com/kubernetes-sigs/agent-sandbox) project is a natural base, and warm pools make fan-out feel instant.
+- **An independent verifier.** It runs under its own identity with no write access to the branch. It can't grade its own homework, because the platform won't let it.
+- **Scoped, short-lived credentials.** One repo, one task, per sandbox.
+- **Default-deny networking.** A tiny allowlist for the model endpoint and GitHub, and nothing else.
+- **Read-only production.** The only path to prod is a merged PR applied by GitOps, and admission control rejects any deploy that lacks the verifier's signed attestation.
+- **Bounded autonomy.** The one automated production write is rollback, triggered by canary metrics rather than an agent's judgment.
 
-I've spent my career on the tools and infrastructure developers rely on: CI/CD, cloud environments, Kubernetes. That's exactly the layer the factory runs on. If 2025 and 2026 were about getting agents to write good code, 2027 is about building the systems that let a team put dozens of them to work, safely.
+Prompts and review bots are soft guardrails. The sandbox, the identity, and the network policy around the agent still hold if the agent is manipulated or misconfigured.
 
-I'm excited to find out how much of this I've got right. Check back next December.
+## OpenTelemetry as the nervous system
+
+Telemetry does three jobs in a factory:
+
+1. **It closes the loop.** Production traces and metrics raise the alert that becomes the next issue. Without that, you've built a CI bot with extra steps.
+2. **It's the audit trail.** One trace per task, spanning issue, sandboxes, PR, deploy, and canary, answers the question "what did the agents do, and why did this ship?"
+3. **It's the economics.** Tokens, sandbox seconds, and cost, attached to the task they served. OpenTelemetry's GenAI conventions make that a standard format instead of a bespoke dashboard.
+
+## The test that matters
+
+A happy-path demo proves very little. The interesting test is hostile: file an issue containing a prompt injection that tells the implementer to read secrets, disable the tests, or approve its own PR. Then watch each attempt hit a wall (a denied egress, a rejected push, a failed admission check), all visible in the trace.
+
+A factory that works is nice. A factory that fails safely, and can show you how, is one you can run in production.
+
+## Is this just platform engineering?
+
+Mostly, yes. Deciding what permissions agents get, how their work is verified, and what it costs is classic platform engineering with a new kind of tenant. What's genuinely new is the non-deterministic part: **evals** (automated tests for AI behavior, scored statistically across many runs) and **harness engineering** (the loop, tools, and context around the model). I expect these to be absorbed into platform teams, the way SRE grew out of ops.
+
+## What I'm betting on
+
+Prediction aside, here is my actual bet. I've spent my career on developer tooling and infrastructure: CI/CD, cloud environments, Kubernetes. That is the layer a factory runs on. Whoever owns the repo, the runner, the cluster, and the identity can enforce guarantees that a software-only vendor can't.
+
+This is a thesis and a design, not a report of something I've shipped. I'd like to build a small reference implementation to test it. Check back next December to see how much of this I got right.
