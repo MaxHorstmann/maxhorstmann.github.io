@@ -63,8 +63,13 @@ A factory that works is nice. A factory that fails safely, and can show you how,
 
 Mostly, yes. Deciding what permissions agents get, how their work is verified, and what it costs is classic platform engineering with a new kind of tenant. What's genuinely new is the non-deterministic part: **evals** (automated tests for AI behavior, scored statistically across many runs) and **harness engineering** (the loop, tools, and context around the model). I expect these to be absorbed into platform teams, the way SRE grew out of ops.
 
-## What I'm betting on
+## What's your prediction?
 
-Prediction aside, here is my actual bet. I've spent my career on developer tooling and infrastructure: CI/CD, cloud environments, Kubernetes. That is the layer a factory runs on. Whoever owns the repo, the runner, the cluster, and the identity can enforce guarantees that a software-only vendor can't.
+I think the factories that last will be the ones whose safety doesn't depend on the agents behaving, and whose whole loop, from issue to production and back, is traceable. That's a bet, and I'd like to hear where you think it's wrong.
 
-This is a thesis and a design, not a report of something I've shipped. I'd like to build a small reference implementation to test it. Check back next December to see how much of this I got right.
+- Is "factory" the right word, or is it a "delivery system"?
+- Where will the human sit: at the merge, at the spec, or somewhere else?
+- Which will matter most: the agents, the harness, the evals, or the infrastructure underneath?
+- What would you put in the hostile test?
+
+Tell me what you expect 2027 to look like.
