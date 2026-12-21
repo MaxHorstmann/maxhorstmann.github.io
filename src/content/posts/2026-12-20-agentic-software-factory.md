@@ -16,14 +16,6 @@ Something we're hearing a lot: **2027 will be the year of the agentic software f
 
 Agents already open pull requests, respond to review comments, and fix their own failing builds. The bottleneck is no longer whether a model can write the code. It's everything around the code: reviewing it, testing it, deploying it, and operating it. A factory is what you build around the agents to handle that.
 
-## Factory, or delivery system?
-
-I'm not sure "factory" is the right word. Software factories have been tried before, from the Japanese ones of the 60s to the model-driven ones of the 2000s, and they mostly stalled. Software is design work, not manufacturing, and compiling was already free.
-
-"Agentic software delivery system" is arguably more accurate, because it puts the weight on the downstream half: review, verification, rollout, operations. Agents can open more PRs in a day than a team can review in a week.
-
-But "factory" has a point this time. Production is no longer free. Tokens and compute are a real marginal cost, which makes throughput, cost metering, and quality control meaningful in a way they never were. "Factory" is also the term that's sticking, so I'll use it.
-
 ## It's a crowded field
 
 The category is already busy. There are Kubernetes-native open-source projects that turn an issue into a PR with each agent in an isolated Pod. There are vendor platforms that route work through triage, spec, implementation and review agents. There are SRE agents that investigate alerts and propose fixes. And a growing number of companies have built their own in-house.
@@ -67,7 +59,6 @@ Mostly, yes. Deciding what permissions agents get, how their work is verified, a
 
 I think the factories that last will be the ones whose safety doesn't depend on the agents behaving, and whose whole loop, from issue to production and back, is traceable. That's a bet, and I'd like to hear where you think it's wrong.
 
-- Is "factory" the right word, or is it a "delivery system"?
 - Where will the human sit: at the merge, at the spec, or somewhere else?
 - Which will matter most: the agents, the harness, the evals, or the infrastructure underneath?
 - What would you put in the hostile test?
